@@ -2,7 +2,7 @@
 <html lang="id" class="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Money Sheet</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
@@ -15,27 +15,44 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        slate: { 850: '#151e2e' }
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                        },
+                        darkbg: '#0F172A' // Latar belakang dark mode yang lebih modern (Slate 900)
                     }
                 }
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         body { font-family: 'Inter', sans-serif; }
         
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
         .dark ::-webkit-scrollbar-thumb { background: #475569; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        .dark ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        
+        /* Smooth animations */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
 
-        /* Loader Animation */
         .loader {
             border: 2px solid transparent;
             border-top: 2px solid currentColor;
@@ -46,249 +63,262 @@
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        /* Toast Animation */
-        .toast-enter { transform: translateX(100%); opacity: 0; }
-        .toast-enter-active { transform: translateX(0); opacity: 1; transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1); }
-        .toast-exit { transform: translateX(0); opacity: 1; }
-        .toast-exit-active { transform: translateX(100%); opacity: 0; transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1); }
-
         /* Hide Number Input Arrows */
         input[type="number"]::-webkit-inner-spin-button, 
         input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+        /* Toasts */
+        .toast-enter { transform: translateY(100%); opacity: 0; }
+        .toast-enter-active { transform: translateY(0); opacity: 1; transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .toast-exit { transform: translateY(0); opacity: 1; }
+        .toast-exit-active { transform: translateY(100%); opacity: 0; transition: all 300ms ease-in; }
     </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 antialiased min-h-screen transition-colors duration-300">
+<body class="bg-slate-50 dark:bg-darkbg text-slate-800 dark:text-slate-200 antialiased min-h-screen transition-colors duration-500 relative">
 
-    <header class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-700/50 sticky top-0 z-30 shadow-sm transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- Latar Belakang Blob Gen-Z Style -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] rounded-full bg-brand-400/20 dark:bg-brand-600/10 blur-[80px] transition-all duration-1000"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] rounded-full bg-cyan-400/20 dark:bg-cyan-900/20 blur-[80px] transition-all duration-1000"></div>
+    </div>
+
+    <header class="sticky top-0 z-30 px-4 sm:px-6 py-4">
+        <div class="max-w-7xl mx-auto glass-card rounded-full px-5 py-3 flex items-center justify-between shadow-sm shadow-brand-500/5">
             <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-md">
-                    <i class="fa-solid fa-leaf text-sm"></i>
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-600 to-cyan-400 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
+                    <i class="fa-solid fa-wallet text-sm"></i>
                 </div>
-                <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-800 to-slate-600 dark:from-white dark:to-slate-300 tracking-tight">Money Sheet</h1>
+                <h1 class="text-xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-brand-600 to-cyan-500 dark:from-brand-400 dark:to-cyan-300 tracking-tight">Money Sheet</h1>
             </div>
             
-            <div class="flex items-center gap-3">
-                <!-- Status Sinkronisasi -->
-                <div id="syncStatus" class="hidden items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700/50 px-3 py-1.5 rounded-full">
-                    <div class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></div>
-                    <span class="hidden sm:inline">Sinkronisasi...</span>
+            <div class="flex items-center gap-2 sm:gap-4">
+                <div id="syncStatus" class="hidden items-center gap-2 text-xs font-semibold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/30 px-4 py-2 rounded-full">
+                    <div class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></div>
+                    <span class="hidden sm:inline">Sinkronisasi</span>
                 </div>
                 
-                <!-- Dark Mode Toggle -->
-                <button id="darkModeBtn" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-amber-400 flex items-center justify-center transition-colors hover:bg-slate-200 dark:hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <i class="fa-solid fa-moon dark:hidden"></i>
-                    <i class="fa-solid fa-sun hidden dark:block"></i>
+                <button id="darkModeBtn" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 flex items-center justify-center transition-all hover:scale-105 active:scale-95 focus:outline-none">
+                    <i class="fa-solid fa-moon dark:hidden text-lg"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-lg"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8 relative z-10">
         
-        <!-- Peringatan URL Script Belum Diisi -->
-        <div id="urlWarning" class="hidden bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 rounded-xl p-4 flex items-start gap-3 text-amber-800 dark:text-amber-300 shadow-sm">
-            <i class="fa-solid fa-triangle-exclamation mt-0.5 text-amber-500"></i>
-            <div>
-                <p class="text-sm font-semibold">Tautan Web App Belum Diatur!</p>
-                <p class="text-xs mt-1 opacity-80">Harap masukkan <code>URL Web App</code> dari Google Apps Script ke dalam variabel <code>SCRIPT_URL</code> di kode HTML agar data bisa tersimpan ke Spreadsheet.</p>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             
-            <!-- Saldo Card -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-100 dark:border-slate-700/50 shadow-sm relative overflow-hidden group transition-all hover:shadow-md">
-                <div class="absolute -right-4 -top-4 w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
-                <h3 class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 relative z-10 flex items-center gap-1.5 uppercase tracking-wider">
-                    <i class="fa-solid fa-wallet text-blue-500"></i> Total Saldo
+            <!-- Saldo Card (Lebih Besar & Menonjol) -->
+            <div class="lg:col-span-2 rounded-[2rem] bg-gradient-to-br from-brand-600 via-blue-600 to-indigo-700 p-6 sm:p-8 text-white shadow-xl shadow-brand-500/20 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/3 group-hover:scale-110 transition-transform duration-700"></div>
+                <h3 class="text-sm font-medium text-brand-100 mb-2 flex items-center gap-2 opacity-90">
+                    Total Saldo Saat Ini
                 </h3>
                 <div class="w-full overflow-hidden relative z-10">
-                    <p id="totalBalance" class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white whitespace-nowrap transition-all duration-300">Rp 0</p>
+                    <p id="totalBalance" class="text-3xl sm:text-4xl font-extrabold tracking-tight transition-all duration-300">Rp 0</p>
+                </div>
+                <div class="absolute bottom-4 right-6 opacity-20">
+                    <i class="fa-brands fa-google-drive text-6xl"></i>
                 </div>
             </div>
 
+            <!-- Kartu Lainnya (Bento Layout) -->
             <!-- Income Card -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-100 dark:border-slate-700/50 shadow-sm relative overflow-hidden group transition-all hover:shadow-md">
-                <div class="absolute -right-4 -top-4 w-20 h-20 bg-emerald-50 dark:bg-emerald-900/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
-                <h3 class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 relative z-10 flex items-center gap-1.5 uppercase tracking-wider">
-                    <i class="fa-solid fa-arrow-turn-down text-emerald-500 scale-x-[-1]"></i> Income
-                </h3>
-                <div class="w-full overflow-hidden relative z-10">
-                    <p id="totalIncome" class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap transition-all duration-300">Rp 0</p>
+            <div class="glass-card rounded-[2rem] p-5 sm:p-6 shadow-sm group">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-500 flex items-center justify-center">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Income</h3>
                 </div>
-            </div>
-
-            <!-- Expense Card -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-100 dark:border-slate-700/50 shadow-sm relative overflow-hidden group transition-all hover:shadow-md">
-                <div class="absolute -right-4 -top-4 w-20 h-20 bg-rose-50 dark:bg-rose-900/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
-                <div class="flex justify-between items-start mb-1 relative z-10">
-                    <h3 class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5 uppercase tracking-wider">
-                        <i class="fa-solid fa-arrow-turn-up text-rose-500"></i> Expense
-                    </h3>
-                </div>
-                <div class="w-full overflow-hidden relative z-10">
-                    <p id="totalExpense" class="text-xl sm:text-2xl font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap transition-all duration-300">Rp 0</p>
-                </div>
-                <div class="mt-1.5 text-[10px] sm:text-xs relative z-10 bg-slate-50 dark:bg-slate-750 p-1.5 rounded-lg border border-slate-100 dark:border-slate-700 flex justify-between items-center">
-                    <span class="text-slate-500 dark:text-slate-400">Sisa Limit:</span>
-                    <span id="expenseLimit" class="font-semibold text-slate-700 dark:text-slate-300">Rp 0</span>
-                </div>
-            </div>
-
-            <!-- Monthly Card -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-100 dark:border-slate-700/50 shadow-sm relative overflow-hidden group transition-all hover:shadow-md">
-                <div class="absolute -right-4 -top-4 w-20 h-20 bg-amber-50 dark:bg-amber-900/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
-                <h3 class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 relative z-10 flex items-center gap-1.5 uppercase tracking-wider">
-                    <i class="fa-solid fa-calendar-check text-amber-500"></i> Monthly
-                </h3>
-                <div class="w-full overflow-hidden relative z-10">
-                    <p id="totalMonthly" class="text-xl sm:text-2xl font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap transition-all duration-300">Rp 0</p>
-                </div>
-                <div class="mt-1.5 text-[10px] sm:text-xs relative z-10 bg-slate-50 dark:bg-slate-750 p-1.5 rounded-lg border border-slate-100 dark:border-slate-700 flex justify-between items-center">
-                    <span class="text-slate-500 dark:text-slate-400">Sisa Limit:</span>
-                    <span id="monthlyLimit" class="font-semibold text-slate-700 dark:text-slate-300">Rp 0</span>
-                </div>
+                <p id="totalIncome" class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white transition-all duration-300">Rp 0</p>
             </div>
 
             <!-- Saving Card -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-100 dark:border-slate-700/50 shadow-sm relative overflow-hidden group transition-all hover:shadow-md col-span-2 md:col-span-1 lg:col-span-1">
-                <div class="absolute -right-4 -top-4 w-20 h-20 bg-indigo-50 dark:bg-indigo-900/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
-                <h3 class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 relative z-10 flex items-center gap-1.5 uppercase tracking-wider">
-                    <i class="fa-solid fa-piggy-bank text-indigo-500"></i> Saving
-                </h3>
-                <div class="w-full overflow-hidden relative z-10">
-                    <p id="totalSaving" class="text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap transition-all duration-300">Rp 0</p>
+            <div class="glass-card rounded-[2rem] p-5 sm:p-6 shadow-sm group">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-10 rounded-2xl bg-cyan-100 dark:bg-cyan-900/40 text-cyan-500 flex items-center justify-center">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                    </div>
+                    <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Saving</h3>
+                </div>
+                <p id="totalSaving" class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white transition-all duration-300">Rp 0</p>
+            </div>
+
+            <!-- Expense Card dengan Limit di Dark Mode (Latar Putih, Teks Hitam) -->
+            <div class="glass-card rounded-[2rem] p-5 shadow-sm lg:col-span-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-2xl bg-rose-100 dark:bg-rose-900/40 text-rose-500 flex items-center justify-center">
+                                <i class="fa-solid fa-arrow-trend-down"></i>
+                            </div>
+                            <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Total Expense</h3>
+                        </div>
+                        <p id="totalExpense" class="text-2xl font-bold text-slate-800 dark:text-white transition-all duration-300">Rp 0</p>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-white p-3 rounded-[1.25rem] flex flex-col justify-center min-w-[140px]">
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-500 mb-0.5">Sisa Limit Expense:</span>
+                        <!-- Teks Hitam di Dark Mode sesuai permintaan -->
+                        <span id="expenseLimit" class="text-base font-bold text-slate-800 dark:text-black">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Card dengan Limit di Dark Mode (Latar Putih, Teks Hitam) -->
+            <div class="glass-card rounded-[2rem] p-5 shadow-sm lg:col-span-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-500 flex items-center justify-center">
+                                <i class="fa-regular fa-calendar-check"></i>
+                            </div>
+                            <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Total Monthly</h3>
+                        </div>
+                        <p id="totalMonthly" class="text-2xl font-bold text-slate-800 dark:text-white transition-all duration-300">Rp 0</p>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-white p-3 rounded-[1.25rem] flex flex-col justify-center min-w-[140px]">
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-500 mb-0.5">Sisa Limit Monthly:</span>
+                        <!-- Teks Hitam di Dark Mode sesuai permintaan -->
+                        <span id="monthlyLimit" class="text-base font-bold text-slate-800 dark:text-black">Rp 0</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
             
-            <!-- Left Panel: Input Form -->
+            <!-- Kiri: Form Input -->
             <div class="lg:col-span-1">
-                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-100 dark:border-slate-700/50 shadow-sm sticky top-20">
-                    <h2 class="text-sm font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2 uppercase tracking-wide">
-                        <i class="fa-solid fa-pen-to-square text-blue-500"></i> Input Data
-                    </h2>
+                <div class="glass-card rounded-[2rem] p-6 sticky top-24 shadow-sm border border-brand-100 dark:border-slate-700/50">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <h2 class="text-base font-bold text-slate-800 dark:text-white">Input Catatan</h2>
+                    </div>
                     
                     <form id="transactionForm" class="space-y-4">
                         <!-- Tanggal -->
                         <div>
-                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Tanggal</label>
-                            <input type="date" id="inputDate" required class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-800 transition-all">
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2">Tanggal</label>
+                            <input type="date" id="inputDate" required class="w-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white px-4 py-3 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all font-medium [color-scheme:light] dark:[color-scheme:dark]">
                         </div>
 
                         <!-- Jenis Dropdown -->
                         <div>
-                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Jenis Transaksi</label>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2">Jenis Transaksi</label>
                             <div class="relative">
-                                <select id="inputType" required class="w-full appearance-none bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-800 transition-all font-medium">
+                                <select id="inputType" required class="w-full appearance-none bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white px-4 py-3 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all font-medium">
                                     <option value="" disabled selected>Pilih jenis...</option>
-                                    <option value="Income">Income (Pemasukan)</option>
-                                    <option value="Expense">Expense (Pengeluaran)</option>
-                                    <option value="Monthly">Monthly (Bulanan)</option>
-                                    <option value="Saving">Saving (Tabungan)</option>
+                                    <option value="Income">Income</option>
+                                    <option value="Expense">Expense</option>
+                                    <option value="Monthly">Monthly</option>
+                                    <option value="Saving">Saving</option>
                                 </select>
-                                <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none"></i>
+                                <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none"></i>
                             </div>
                         </div>
 
                         <!-- Keterangan -->
                         <div>
-                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Keterangan</label>
-                            <input type="text" id="inputDesc" required placeholder="Cth: Gaji Bulanan, Makan..." class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-800 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2">Keterangan</label>
+                            <input type="text" id="inputDesc" required placeholder="Cth: Gaji, Makan..." class="w-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white px-4 py-3 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all font-medium placeholder:text-slate-400">
                         </div>
 
                         <!-- Nominal -->
                         <div>
-                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5 flex justify-between">
-                                <span>Nominal (Rp)</span>
-                                <span id="minusHint" class="text-[10px] text-blue-500 dark:text-blue-400 hidden italic bg-blue-50 dark:bg-blue-900/30 px-1.5 rounded">Bisa isi minus (-)</span>
-                            </label>
+                            <div class="flex justify-between items-end mb-2">
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400">Nominal (Rp)</label>
+                                <span id="minusHint" class="text-[10px] font-medium text-brand-500 dark:text-brand-400 hidden bg-brand-50 dark:bg-brand-900/30 px-2 py-0.5 rounded-full">Bisa input minus (-)</span>
+                            </div>
                             <div class="relative">
-                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm font-semibold">Rp</span>
-                                <input type="number" id="inputAmount" required min="1" placeholder="0" class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 pl-9 pr-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-800 transition-all placeholder:text-slate-300 dark:placeholder:text-slate-600 font-bold">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 font-bold">Rp</span>
+                                <input type="number" id="inputAmount" required min="1" placeholder="0" class="w-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white pl-11 pr-4 py-3 rounded-2xl text-base focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all font-bold placeholder:text-slate-300">
                             </div>
                         </div>
 
                         <!-- Submit Button -->
-                        <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-xl text-sm transition-all shadow-md shadow-blue-500/20 active:scale-[0.98] flex items-center justify-center gap-2 mt-2">
-                            <span id="submitText"><i class="fa-solid fa-paper-plane mr-1"></i> Simpan Catatan</span>
+                        <button type="submit" id="submitBtn" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-2xl text-sm transition-all shadow-lg shadow-brand-500/30 active:scale-[0.98] flex items-center justify-center gap-2 mt-4">
+                            <span id="submitText">Simpan Data</span>
                             <div id="submitLoader" class="loader hidden"></div>
                         </button>
                     </form>
                 </div>
             </div>
 
+            <!-- Kanan: Tabel Riwayat -->
             <div class="lg:col-span-2">
-                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700/50 shadow-sm flex flex-col h-full overflow-hidden">
+                <div class="glass-card rounded-[2rem] flex flex-col h-full overflow-hidden shadow-sm">
                     
-                    <!-- Top Area: Title & Filters -->
-                    <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-700/50 z-10 bg-slate-50/50 dark:bg-slate-800/50">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                            <h2 class="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-2 uppercase tracking-wide">
-                                <i class="fa-solid fa-list text-blue-500"></i> Riwayat Transaksi
+                    <!-- Area Header & Filter Tabel -->
+                    <div class="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-700/50">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                            <h2 class="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-list-ul text-brand-500"></i> Riwayat Transaksi
                             </h2>
-                        </div>
-                        
-                        <!-- Filters -->
-                        <div class="flex flex-wrap items-center gap-2">
-                            <!-- Filter Tanggal -->
-                            <div class="relative min-w-[130px] flex-1 sm:flex-none flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden focus-within:ring-1 focus-within:ring-blue-500 transition-colors shadow-sm">
-                                <input type="date" id="dateFilter" class="w-full appearance-none bg-transparent text-slate-700 dark:text-slate-300 py-1.5 pl-3 pr-2 text-xs focus:outline-none font-medium cursor-pointer">
-                                <button id="clearDateBtn" class="px-2 text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 text-xs hidden" title="Hapus Filter Tanggal">
-                                    <i class="fa-solid fa-times"></i>
-                                </button>
-                            </div>
+                            
+                            <!-- Filter Group -->
+                            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                                
+                                <!-- Filter Tanggal dengan perbaikan UI Dark Mode -->
+                                <div class="relative flex-1 sm:flex-none flex items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-brand-500 transition-all">
+                                    <!-- Menambahkan [color-scheme:light] dark:[color-scheme:dark] agar kalender bawaan jadi putih di dark mode, serta dark:text-white -->
+                                    <input type="date" id="dateFilter" class="w-full appearance-none bg-transparent text-slate-700 dark:text-white py-2 pl-3 pr-2 text-xs font-semibold cursor-pointer outline-none [color-scheme:light] dark:[color-scheme:dark]">
+                                    <button id="clearDateBtn" class="px-3 text-slate-400 hover:text-rose-500 transition-colors hidden bg-white dark:bg-slate-800" title="Hapus Filter">
+                                        <i class="fa-solid fa-xmark text-xs"></i>
+                                    </button>
+                                </div>
 
-                            <!-- Filter Jenis -->
-                            <div class="relative min-w-[110px] flex-1 sm:flex-none">
-                                <select id="typeFilter" class="w-full appearance-none bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 py-1.5 pl-3 pr-8 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer transition-colors shadow-sm font-medium">
-                                    <option value="all">Semua Jenis</option>
-                                    <option value="Income">Income</option>
-                                    <option value="Expense">Expense</option>
-                                    <option value="Monthly">Monthly</option>
-                                    <option value="Saving">Saving</option>
-                                </select>
-                                <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none"></i>
-                            </div>
+                                <!-- Filter Jenis -->
+                                <div class="relative flex-1 sm:flex-none min-w-[110px]">
+                                    <select id="typeFilter" class="w-full appearance-none bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-white py-2 pl-3 pr-8 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer transition-all">
+                                        <option value="all">Semua Jenis</option>
+                                        <option value="Income">Income</option>
+                                        <option value="Expense">Expense</option>
+                                        <option value="Monthly">Monthly</option>
+                                        <option value="Saving">Saving</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none"></i>
+                                </div>
 
-                            <!-- Sort Tanggal -->
-                            <div class="relative min-w-[120px] flex-1 sm:flex-none">
-                                <select id="sortFilter" class="w-full appearance-none bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 py-1.5 pl-3 pr-8 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer transition-colors shadow-sm font-medium">
-                                    <option value="desc">Tgl: Terbaru</option>
-                                    <option value="asc">Tgl: Terlama</option>
-                                </select>
-                                <i class="fa-solid fa-sort absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none"></i>
+                                <!-- Sort Tanggal -->
+                                <div class="relative flex-1 sm:flex-none min-w-[110px]">
+                                    <select id="sortFilter" class="w-full appearance-none bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-white py-2 pl-3 pr-8 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer transition-all">
+                                        <option value="desc">Tgl Baru</option>
+                                        <option value="asc">Tgl Lama</option>
+                                    </select>
+                                    <i class="fa-solid fa-sort absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none"></i>
+                                </div>
                             </div>
                         </div>
                     </div>
                     
-                    <!-- Table Area -->
-                    <div class="flex-1 overflow-x-auto">
+                    <!-- Tabel Data -->
+                    <div class="flex-1 overflow-x-auto p-2">
                         <table class="w-full text-left border-collapse min-w-[500px]">
                             <thead>
-                                <tr class="bg-slate-50 dark:bg-slate-850/50 text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-100 dark:border-slate-700/50">
+                                <tr class="text-slate-400 dark:text-slate-500 text-[10px] sm:text-xs uppercase tracking-wider">
                                     <th class="py-3 px-4 font-semibold w-24">Tanggal</th>
                                     <th class="py-3 px-4 font-semibold w-28">Jenis</th>
                                     <th class="py-3 px-4 font-semibold">Keterangan</th>
                                     <th class="py-3 px-4 font-semibold text-right">Nominal</th>
-                                    <th class="py-3 px-4 font-semibold text-center w-12"></th>
+                                    <th class="py-3 px-4 font-semibold text-center w-12">Opsi</th>
                                 </tr>
                             </thead>
-                            <tbody id="tableBody" class="divide-y divide-slate-100 dark:divide-slate-700/50 bg-white dark:bg-slate-800 text-sm">
-                                <!-- Data rows rendered here via JS -->
+                            <tbody id="tableBody" class="text-sm divide-y divide-slate-100 dark:divide-slate-800/50">
+                                <!-- Data ter-render di sini -->
                             </tbody>
                         </table>
                         
                         <!-- Empty State -->
-                        <div id="emptyState" class="hidden flex-col items-center justify-center py-16 px-4 text-center">
-                            <div class="w-16 h-16 bg-slate-50 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4 border border-slate-100 dark:border-slate-700">
-                                <i class="fa-solid fa-inbox text-2xl text-slate-300 dark:text-slate-600"></i>
+                        <div id="emptyState" class="hidden flex-col items-center justify-center py-20 px-4 text-center">
+                            <div class="w-20 h-20 mb-4 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center border border-dashed border-slate-300 dark:border-slate-600">
+                                <i class="fa-regular fa-folder-open text-3xl text-slate-400"></i>
                             </div>
-                            <h3 class="text-sm font-medium text-slate-800 dark:text-slate-200 mb-1">Tidak ada data</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto">Catatan keuangan tidak ditemukan atau belum ada input pada filter yang dipilih.</p>
+                            <h3 class="text-base font-bold text-slate-800 dark:text-white mb-1">Belum ada data</h3>
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 max-w-xs mx-auto">Data transaksi tidak ditemukan berdasarkan filter saat ini.</p>
                         </div>
                     </div>
                 </div>
@@ -297,44 +327,38 @@
         </div>
     </main>
 
-    <!-- Delete Confirmation Modal -->
-    <div id="deleteModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4 transition-opacity opacity-0">
-        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl transform scale-95 transition-all duration-200 border border-slate-100 dark:border-slate-700">
-            <div class="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-500/10 flex items-center justify-center text-rose-500 mb-4 mx-auto">
-                <i class="fa-solid fa-trash-can text-lg"></i>
+    <!-- Modal Hapus -->
+    <div id="deleteModal" class="fixed inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4 transition-opacity opacity-0">
+        <div class="bg-white dark:bg-slate-800 rounded-[2rem] max-w-sm w-full p-6 sm:p-8 shadow-2xl transform scale-95 transition-all duration-300 border border-slate-100 dark:border-slate-700">
+            <div class="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-500/20 flex items-center justify-center text-rose-500 mb-6 mx-auto">
+                <i class="fa-solid fa-trash-can text-2xl"></i>
             </div>
-            <h3 class="text-base font-bold text-slate-800 dark:text-white text-center mb-2">Hapus Catatan?</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 text-center mb-6 leading-relaxed">Tindakan ini akan menghapus data secara permanen dari spreadsheet Anda dan tidak dapat dikembalikan.</p>
-            <div class="flex gap-3">
-                <button onclick="closeDeleteModal()" class="flex-1 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl transition-colors">Batal</button>
-                <button onclick="confirmDelete()" id="confirmDeleteBtn" class="flex-1 px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm shadow-rose-500/20">
-                    <span id="deleteBtnText">Ya, Hapus</span>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white text-center mb-2">Hapus Catatan?</h3>
+            <p class="text-sm font-medium text-slate-500 dark:text-slate-400 text-center mb-8">Data akan dihapus permanen dari Spreadsheet Anda.</p>
+            <div class="flex gap-3 sm:gap-4">
+                <button onclick="closeDeleteModal()" class="flex-1 px-4 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-sm font-bold rounded-2xl transition-colors">Batal</button>
+                <button onclick="confirmDelete()" id="confirmDeleteBtn" class="flex-1 px-4 py-3 bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold rounded-2xl transition-all shadow-lg shadow-rose-500/30 flex items-center justify-center gap-2">
+                    <span id="deleteBtnText">Hapus</span>
                     <div id="deleteLoader" class="loader hidden border-t-white"></div>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification Container -->
-    <div id="toastContainer" class="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-3"></div>
+    <!-- Toast Notification Container (Posisi Atas Tengah untuk Mobile, Bawah Kanan untuk Desktop) -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 flex flex-col gap-3 pointer-events-none"></div>
 
     <script>
-        /**
-         * ==========================================
-         * SCRIPT URL (Telah Disetel)
-         * ==========================================
-         */
+        // --- KONFIGURASI ---
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyl_ns6WWwcotwyrXEZPGA-w37oBB9Gxfgbud5YBb6--ARJE8MlK_HFQvD4GC0lNJWy_w/exec';
         
-        // Konstanta Limit
         const EXPENSE_LIMIT = 4500000;
         const MONTHLY_LIMIT = 1846500;
 
-        // State Aplikasi
         let appData = [];
         let rowToDelete = null;
 
-        // DOM Elements
+        // --- DOM Elements ---
         const form = document.getElementById('transactionForm');
         const submitBtn = document.getElementById('submitBtn');
         const submitText = document.getElementById('submitText');
@@ -350,11 +374,10 @@
         const clearDateBtn = document.getElementById('clearDateBtn');
         const typeFilterEl = document.getElementById('typeFilter');
         const sortFilterEl = document.getElementById('sortFilter');
-
         const darkModeBtn = document.getElementById('darkModeBtn');
         const htmlElement = document.documentElement;
-        
-        // Mode Light sebagai utama (default)
+
+        // --- DARK MODE LOGIC ---
         if (localStorage.theme === 'dark') {
             htmlElement.classList.add('dark');
         } else {
@@ -371,6 +394,7 @@
             }
         });
 
+        // --- UTILITIES ---
         const formatRupiah = (number) => {
             return new Intl.NumberFormat('id-ID', {
                 style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0
@@ -380,19 +404,22 @@
         const formatDate = (dateStr) => {
             const date = new Date(dateStr);
             if(isNaN(date)) return dateStr;
-            const options = { day: '2-digit', month: 'short', year: 'numeric' };
-            return date.toLocaleDateString('id-ID', options);
+            return date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
         };
 
         const showToast = (message, type = 'success') => {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
             
-            const bgColor = type === 'success' ? 'bg-slate-800 dark:bg-slate-700' : 'bg-rose-600';
-            const icon = type === 'success' ? 'fa-check-circle text-emerald-400' : 'fa-circle-exclamation text-white';
+            const style = type === 'success' 
+                ? 'bg-slate-800 dark:bg-white text-white dark:text-slate-800 shadow-xl' 
+                : 'bg-rose-600 text-white shadow-xl shadow-rose-500/20';
+            const icon = type === 'success' 
+                ? '<i class="fa-solid fa-circle-check text-brand-400 dark:text-brand-500 text-lg"></i>' 
+                : '<i class="fa-solid fa-triangle-exclamation text-lg"></i>';
             
-            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-xs font-medium toast-enter max-w-xs border border-white/10`;
-            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><p>${message}</p>`;
+            toast.className = `${style} px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-bold toast-enter border border-white/10`;
+            toast.innerHTML = `${icon}<p>${message}</p>`;
             
             container.appendChild(toast);
             requestAnimationFrame(() => {
@@ -407,25 +434,33 @@
             }, 3000);
         };
 
-        const adjustFontSize = (element, value) => {
+        const adjustFontSize = (element, value, isMainBalance = false) => {
             const length = value.toString().length;
-            element.classList.remove('text-xl', 'sm:text-2xl', 'text-lg', 'text-sm');
+            element.className = element.className.replace(/text-(xl|2xl|3xl|4xl|lg|sm|base)/g, '').trim(); // clear font sizes
             
-            if (length > 17) element.classList.add('text-sm');
-            else if (length > 14) element.classList.add('text-lg');
-            else element.classList.add('text-xl', 'sm:text-2xl');
+            if (isMainBalance) {
+                if (length > 17) element.classList.add('text-xl');
+                else if (length > 14) element.classList.add('text-2xl', 'sm:text-3xl');
+                else element.classList.add('text-3xl', 'sm:text-4xl');
+            } else {
+                if (length > 17) element.classList.add('text-sm');
+                else if (length > 14) element.classList.add('text-base', 'sm:text-lg');
+                else element.classList.add('text-xl', 'sm:text-2xl');
+            }
+            element.classList.add('font-bold', 'transition-all', 'duration-300');
+            if(isMainBalance) element.classList.add('tracking-tight');
         };
 
+        // --- CORE LOGIC ---
         const renderDashboard = () => {
             const dateFilter = dateFilterEl.value;
             const typeFilter = typeFilterEl.value;
             const sortFilter = sortFilterEl.value;
             
-            // Toggle clear button
+            // Toggle clear date button
             if (dateFilter) clearDateBtn.classList.remove('hidden');
             else clearDateBtn.classList.add('hidden');
 
-            // Filter Data Berdasarkan Tanggal dan Jenis
             let filteredData = appData.filter(item => {
                 let passDate = true;
                 let passType = true;
@@ -433,17 +468,12 @@
                 if (dateFilter) {
                     const itemDate = new Date(item.date);
                     if (!isNaN(itemDate)) {
-                        // Memastikan format YYYY-MM-DD aman pada seluruh zona waktu browser
                         const itemStr = `${itemDate.getFullYear()}-${String(itemDate.getMonth() + 1).padStart(2, '0')}-${String(itemDate.getDate()).padStart(2, '0')}`;
                         passDate = (itemStr === dateFilter);
-                    } else {
-                        passDate = false;
-                    }
+                    } else passDate = false;
                 }
 
-                if (typeFilter !== 'all') {
-                    passType = (item.type === typeFilter);
-                }
+                if (typeFilter !== 'all') passType = (item.type === typeFilter);
 
                 return passDate && passType;
             });
@@ -458,64 +488,51 @@
                 emptyState.classList.add('hidden');
                 emptyState.classList.remove('flex');
                 
-                // Urutkan Data (Sort) berdasarkan tanggal
                 const sortedData = [...filteredData].sort((a, b) => {
                     if (sortFilter === 'asc') return new Date(a.date) - new Date(b.date);
-                    return new Date(b.date) - new Date(a.date); // default desc
+                    return new Date(b.date) - new Date(a.date);
                 });
 
                 sortedData.forEach(item => {
                     const amt = Number(item.amount);
                     
-                    // Kalkulasi Total untuk Summary Cards
                     if (item.type === 'Income') tIncome += amt;
                     else if (item.type === 'Expense') {
-                        tExpenseNet += amt; // Net dihitung untuk kalkulasi limit/saldo
-                        if (amt > 0) tExpenseDisplay += amt; // Display hanya menjumlahkan nominal positif
+                        tExpenseNet += amt;
+                        if (amt > 0) tExpenseDisplay += amt;
                     }
                     else if (item.type === 'Monthly') tMonthly += amt;
                     else if (item.type === 'Saving') tSaving += amt;
 
-                    // UI Settings for Table
-                    let typeColor, typeBadgeBg, typeBadgeText;
-                    if (item.type === 'Income') {
-                        typeColor = 'text-emerald-600 dark:text-emerald-400'; 
-                        typeBadgeBg = 'bg-emerald-100 dark:bg-emerald-500/20'; typeBadgeText = 'text-emerald-700 dark:text-emerald-300';
-                    } else if (item.type === 'Expense') {
-                        typeColor = 'text-rose-600 dark:text-rose-400'; 
-                        typeBadgeBg = 'bg-rose-100 dark:bg-rose-500/20'; typeBadgeText = 'text-rose-700 dark:text-rose-300';
-                    } else if (item.type === 'Monthly') {
-                        typeColor = 'text-amber-600 dark:text-amber-400'; 
-                        typeBadgeBg = 'bg-amber-100 dark:bg-amber-500/20'; typeBadgeText = 'text-amber-700 dark:text-amber-300';
-                    } else { // Saving
-                        typeColor = 'text-indigo-600 dark:text-indigo-400'; 
-                        typeBadgeBg = 'bg-indigo-100 dark:bg-indigo-500/20'; typeBadgeText = 'text-indigo-700 dark:text-indigo-300';
-                    }
+                    let typeBadge;
+                    if (item.type === 'Income') typeBadge = '<span class="bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400 px-2.5 py-1 rounded-lg text-[11px] font-bold">Income</span>';
+                    else if (item.type === 'Expense') typeBadge = '<span class="bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400 px-2.5 py-1 rounded-lg text-[11px] font-bold">Expense</span>';
+                    else if (item.type === 'Monthly') typeBadge = '<span class="bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400 px-2.5 py-1 rounded-lg text-[11px] font-bold">Monthly</span>';
+                    else typeBadge = '<span class="bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-400 px-2.5 py-1 rounded-lg text-[11px] font-bold">Saving</span>';
 
                     let sign = (item.type === 'Income') ? '+' : '-';
                     let displaySign = sign;
-                    if (amt < 0) { displaySign = sign === '-' ? '+' : '-'; }
-                    const absAmt = Math.abs(amt);
+                    if (amt < 0) displaySign = sign === '-' ? '+' : '-';
+                    
+                    const amtColor = displaySign === '+' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200';
 
                     const row = document.createElement('tr');
-                    row.className = "hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors group border-b border-slate-50 dark:border-slate-700/50 last:border-none";
+                    row.className = "hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors group border-b border-transparent";
                     row.innerHTML = `
-                        <td class="py-3 px-4 align-middle whitespace-nowrap text-slate-500 dark:text-slate-400 text-[13px]">
+                        <td class="py-4 px-4 align-middle whitespace-nowrap text-slate-500 dark:text-slate-400 text-[13px] font-medium">
                             ${formatDate(item.date)}
                         </td>
-                        <td class="py-3 px-4 align-middle">
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${typeBadgeBg} ${typeBadgeText}">
-                                ${item.type}
-                            </span>
+                        <td class="py-4 px-4 align-middle">
+                            ${typeBadge}
                         </td>
-                        <td class="py-3 px-4 align-middle">
-                            <p class="font-medium text-slate-800 dark:text-slate-200 line-clamp-1 text-[13px]">${item.desc}</p>
+                        <td class="py-4 px-4 align-middle">
+                            <p class="font-semibold text-slate-800 dark:text-slate-200 line-clamp-1 text-[13px]">${item.desc}</p>
                         </td>
-                        <td class="py-3 px-4 align-middle text-right whitespace-nowrap">
-                            <span class="font-bold ${typeColor} block text-[13px]">${displaySign} ${formatRupiah(absAmt)}</span>
+                        <td class="py-4 px-4 align-middle text-right whitespace-nowrap">
+                            <span class="font-bold ${amtColor} block text-[13px]">${displaySign} ${formatRupiah(Math.abs(amt))}</span>
                         </td>
-                        <td class="py-3 px-4 align-middle text-center">
-                            <button onclick="openDeleteModal(${item.row})" class="text-slate-400 dark:text-slate-500 hover:text-rose-500 dark:hover:text-rose-400 transition-colors p-1.5 rounded-md hover:bg-rose-50 dark:hover:bg-rose-900/30" title="Hapus">
+                        <td class="py-4 px-4 align-middle text-center">
+                            <button onclick="openDeleteModal(${item.row})" class="text-slate-300 dark:text-slate-600 hover:text-rose-500 dark:hover:text-rose-400 transition-colors p-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-900/30" title="Hapus">
                                 <i class="fa-solid fa-trash-can text-sm"></i>
                             </button>
                         </td>
@@ -524,54 +541,44 @@
                 });
             }
 
-            // Update Cards (Gunakan tExpenseNet untuk saldo asli, tExpenseDisplay untuk tampilan Total Expense)
             const totalBalance = tIncome - tExpenseNet - tMonthly - tSaving; 
             
-            const strBalance = formatRupiah(totalBalance);
-            const strIncome = formatRupiah(tIncome);
-            const strExpense = formatRupiah(tExpenseDisplay); 
-            const strMonthly = formatRupiah(tMonthly);
-            const strSaving = formatRupiah(tSaving);
-
             const elBalance = document.getElementById('totalBalance');
             const elIncome = document.getElementById('totalIncome');
             const elExpense = document.getElementById('totalExpense');
             const elMonthly = document.getElementById('totalMonthly');
             const elSaving = document.getElementById('totalSaving');
 
-            elBalance.textContent = strBalance;
-            elIncome.textContent = strIncome;
-            elExpense.textContent = strExpense;
-            elMonthly.textContent = strMonthly;
-            elSaving.textContent = strSaving;
+            elBalance.textContent = formatRupiah(totalBalance);
+            elIncome.textContent = formatRupiah(tIncome);
+            elExpense.textContent = formatRupiah(tExpenseDisplay); 
+            elMonthly.textContent = formatRupiah(tMonthly);
+            elSaving.textContent = formatRupiah(tSaving);
 
-            adjustFontSize(elBalance, strBalance);
-            adjustFontSize(elIncome, strIncome);
-            adjustFontSize(elExpense, strExpense);
-            adjustFontSize(elMonthly, strMonthly);
-            adjustFontSize(elSaving, strSaving);
+            adjustFontSize(elBalance, formatRupiah(totalBalance), true);
+            adjustFontSize(elIncome, formatRupiah(tIncome));
+            adjustFontSize(elExpense, formatRupiah(tExpenseDisplay));
+            adjustFontSize(elMonthly, formatRupiah(tMonthly));
+            adjustFontSize(elSaving, formatRupiah(tSaving));
 
-            // Sisa Limit Expense (menggunakan tExpenseNet agar nilai minus menambah limit)
+            // Sisa Limit Expense
             const sisaExpense = EXPENSE_LIMIT - tExpenseNet;
             const elExpenseLimit = document.getElementById('expenseLimit');
             elExpenseLimit.textContent = formatRupiah(sisaExpense);
-            if(sisaExpense < 0) elExpenseLimit.className = "font-bold text-rose-600 dark:text-rose-400";
-            else elExpenseLimit.className = "font-semibold text-slate-700 dark:text-slate-300";
+            // Sesuai permintaan: Text hitam di dark mode untuk sisa limit
+            if(sisaExpense < 0) elExpenseLimit.className = "text-base font-bold text-rose-600 dark:text-rose-600";
+            else elExpenseLimit.className = "text-base font-bold text-slate-800 dark:text-black";
 
             // Sisa Limit Monthly
             const sisaMonthly = MONTHLY_LIMIT - tMonthly;
             const elMonthlyLimit = document.getElementById('monthlyLimit');
             elMonthlyLimit.textContent = formatRupiah(sisaMonthly);
-            if(sisaMonthly < 0) elMonthlyLimit.className = "font-bold text-rose-600 dark:text-rose-400";
-            else elMonthlyLimit.className = "font-semibold text-slate-700 dark:text-slate-300";
+            // Sesuai permintaan: Text hitam di dark mode untuk sisa limit
+            if(sisaMonthly < 0) elMonthlyLimit.className = "text-base font-bold text-rose-600 dark:text-rose-600";
+            else elMonthlyLimit.className = "text-base font-bold text-slate-800 dark:text-black";
         };
 
         const fetchData = async () => {
-            if(!SCRIPT_URL || SCRIPT_URL.includes('PASTE_URL_WEB_APP_ANDA_DISINI')) {
-                document.getElementById('urlWarning').classList.remove('hidden');
-                return;
-            }
-            
             syncStatus.classList.remove('hidden');
             syncStatus.classList.add('flex');
             try {
@@ -583,8 +590,7 @@
                 appData = result;
                 renderDashboard();
             } catch (error) {
-                showToast("Gagal mengambil data dari Spreadsheet", 'error');
-                console.error(error);
+                showToast("Gagal mengambil data", 'error');
             } finally {
                 syncStatus.classList.add('hidden');
                 syncStatus.classList.remove('flex');
@@ -593,11 +599,6 @@
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            
-            if(!SCRIPT_URL || SCRIPT_URL.includes('PASTE_URL_WEB_APP_ANDA_DISINI')) {
-                showToast("URL Web App belum diatur!", 'error');
-                return;
-            }
 
             const date = document.getElementById('inputDate').value;
             const type = inputType.value;
@@ -617,13 +618,13 @@
                 const result = await response.json();
                 
                 if (result.status === 'success') {
-                    showToast("Data berhasil dicatat!");
+                    showToast("Catatan tersimpan!");
                     form.reset();
                     document.getElementById('inputDate').valueAsDate = new Date();
                     inputAmount.setAttribute('min', '1');
                     minusHint.classList.add('hidden');
                     
-                    await fetchData(); // Refresh data
+                    await fetchData();
                 } else throw new Error(result.message);
             } catch (error) {
                 showToast("Gagal menyimpan data", 'error');
@@ -645,7 +646,6 @@
             }
         });
 
-        // Trigger render when filters and sort change
         dateFilterEl.addEventListener('change', renderDashboard);
         typeFilterEl.addEventListener('change', renderDashboard);
         sortFilterEl.addEventListener('change', renderDashboard);
@@ -677,11 +677,11 @@
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
                 rowToDelete = null;
-            }, 200);
+            }, 300); // Wait for transition
         };
 
         const confirmDelete = async () => {
-            if (!rowToDelete || !SCRIPT_URL) return;
+            if (!rowToDelete) return;
 
             confirmDeleteBtn.disabled = true;
             deleteBtnText.classList.add('hidden');
@@ -698,7 +698,7 @@
                 if (result.status === 'success') {
                     showToast("Data dihapus!");
                     closeDeleteModal();
-                    await fetchData(); // Refresh data
+                    await fetchData();
                 } else throw new Error(result.message);
             } catch (error) {
                 showToast("Gagal menghapus data", 'error');
@@ -710,7 +710,7 @@
             }
         };
 
-        // Initialize App
+        // Inisialisasi Aplikasi
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('inputDate').valueAsDate = new Date();
             fetchData();
