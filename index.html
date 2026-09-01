@@ -23,7 +23,7 @@
                             600: '#2563eb',
                             900: '#1e3a8a',
                         },
-                        darkbg: '#0F172A' // Latar belakang dark mode yang lebih modern (Slate 900)
+                        darkbg: '#0F172A'
                     }
                 }
             }
@@ -109,7 +109,7 @@
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             
-            <!-- Saldo Card (Lebih Besar & Menonjol) -->
+            <!-- Saldo Card -->
             <div class="lg:col-span-2 rounded-[2rem] bg-gradient-to-br from-brand-600 via-blue-600 to-indigo-700 p-6 sm:p-8 text-white shadow-xl shadow-brand-500/20 relative overflow-hidden group">
                 <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/3 group-hover:scale-110 transition-transform duration-700"></div>
                 <h3 class="text-sm font-medium text-brand-100 mb-2 flex items-center gap-2 opacity-90">
@@ -123,7 +123,6 @@
                 </div>
             </div>
 
-            <!-- Kartu Lainnya (Bento Layout) -->
             <!-- Income Card -->
             <div class="glass-card rounded-[2rem] p-5 sm:p-6 shadow-sm group">
                 <div class="flex items-center gap-3 mb-3">
@@ -146,7 +145,7 @@
                 <p id="totalSaving" class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white transition-all duration-300">Rp 0</p>
             </div>
 
-            <!-- Expense Card dengan Limit di Dark Mode (Latar Putih, Teks Hitam) -->
+            <!-- Expense Card -->
             <div class="glass-card rounded-[2rem] p-5 shadow-sm lg:col-span-2">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
@@ -160,13 +159,12 @@
                     </div>
                     <div class="bg-slate-100 dark:bg-white p-3 rounded-[1.25rem] flex flex-col justify-center min-w-[140px]">
                         <span class="text-xs font-medium text-slate-500 dark:text-slate-500 mb-0.5">Sisa Limit Expense:</span>
-                        <!-- Teks Hitam di Dark Mode sesuai permintaan -->
                         <span id="expenseLimit" class="text-base font-bold text-slate-800 dark:text-black">Rp 0</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Monthly Card dengan Limit di Dark Mode (Latar Putih, Teks Hitam) -->
+            <!-- Monthly Card -->
             <div class="glass-card rounded-[2rem] p-5 shadow-sm lg:col-span-2">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
@@ -180,7 +178,6 @@
                     </div>
                     <div class="bg-slate-100 dark:bg-white p-3 rounded-[1.25rem] flex flex-col justify-center min-w-[140px]">
                         <span class="text-xs font-medium text-slate-500 dark:text-slate-500 mb-0.5">Sisa Limit Monthly:</span>
-                        <!-- Teks Hitam di Dark Mode sesuai permintaan -->
                         <span id="monthlyLimit" class="text-base font-bold text-slate-800 dark:text-black">Rp 0</span>
                     </div>
                 </div>
@@ -254,19 +251,20 @@
                     
                     <!-- Area Header & Filter Tabel -->
                     <div class="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-700/50">
-                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
-                            <h2 class="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                        <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4 mb-4">
+                            <h2 class="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2 whitespace-nowrap">
                                 <i class="fa-solid fa-list-ul text-brand-500"></i> Riwayat Transaksi
                             </h2>
                             
                             <!-- Filter Group -->
-                            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                            <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto xl:justify-end">
                                 
-                                <!-- Filter Tanggal dengan perbaikan UI Dark Mode -->
-                                <div class="relative flex-1 sm:flex-none flex items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-brand-500 transition-all">
-                                    <!-- Menambahkan [color-scheme:light] dark:[color-scheme:dark] agar kalender bawaan jadi putih di dark mode, serta dark:text-white -->
-                                    <input type="date" id="dateFilter" class="w-full appearance-none bg-transparent text-slate-700 dark:text-white py-2 pl-3 pr-2 text-xs font-semibold cursor-pointer outline-none [color-scheme:light] dark:[color-scheme:dark]">
-                                    <button id="clearDateBtn" class="px-3 text-slate-400 hover:text-rose-500 transition-colors hidden bg-white dark:bg-slate-800" title="Hapus Filter">
+                                <!-- Filter Rentang Tanggal -->
+                                <div class="flex flex-1 sm:flex-none items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-brand-500 transition-all">
+                                    <input type="date" id="startDate" class="w-full sm:w-auto appearance-none bg-transparent text-slate-700 dark:text-white py-2 pl-3 pr-2 text-xs font-semibold cursor-pointer outline-none [color-scheme:light] dark:[color-scheme:dark]" title="Tanggal Awal">
+                                    <span class="text-slate-300 dark:text-slate-500 text-xs font-bold px-1">-</span>
+                                    <input type="date" id="endDate" class="w-full sm:w-auto appearance-none bg-transparent text-slate-700 dark:text-white py-2 pl-2 pr-2 text-xs font-semibold cursor-pointer outline-none [color-scheme:light] dark:[color-scheme:dark]" title="Tanggal Akhir">
+                                    <button id="clearDateBtn" class="px-3 text-slate-400 hover:text-rose-500 transition-colors hidden bg-white dark:bg-slate-800" title="Hapus Filter Rentang Waktu">
                                         <i class="fa-solid fa-xmark text-xs"></i>
                                     </button>
                                 </div>
@@ -301,7 +299,7 @@
                             <thead>
                                 <tr class="text-slate-400 dark:text-slate-500 text-[10px] sm:text-xs uppercase tracking-wider">
                                     <th class="py-3 px-4 font-semibold w-24">Tanggal</th>
-                                    <th class="py-3 px-4 font-semibold w-28">Jenis</th>
+                                    <th class="py-3 px-4 font-semibold w-24">Jenis</th>
                                     <th class="py-3 px-4 font-semibold">Keterangan</th>
                                     <th class="py-3 px-4 font-semibold text-right">Nominal</th>
                                     <th class="py-3 px-4 font-semibold text-center w-12">Opsi</th>
@@ -318,7 +316,7 @@
                                 <i class="fa-regular fa-folder-open text-3xl text-slate-400"></i>
                             </div>
                             <h3 class="text-base font-bold text-slate-800 dark:text-white mb-1">Belum ada data</h3>
-                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 max-w-xs mx-auto">Data transaksi tidak ditemukan berdasarkan filter saat ini.</p>
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 max-w-xs mx-auto">Data transaksi tidak ditemukan berdasarkan filter bulan/tanggal saat ini.</p>
                         </div>
                     </div>
                 </div>
@@ -345,7 +343,7 @@
         </div>
     </div>
 
-    <!-- Toast Notification Container (Posisi Atas Tengah untuk Mobile, Bawah Kanan untuk Desktop) -->
+    <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 flex flex-col gap-3 pointer-events-none"></div>
 
     <script>
@@ -370,7 +368,8 @@
         const inputType = document.getElementById('inputType');
         const inputAmount = document.getElementById('inputAmount');
         const minusHint = document.getElementById('minusHint');
-        const dateFilterEl = document.getElementById('dateFilter');
+        const startDateEl = document.getElementById('startDate');
+        const endDateEl = document.getElementById('endDate');
         const clearDateBtn = document.getElementById('clearDateBtn');
         const typeFilterEl = document.getElementById('typeFilter');
         const sortFilterEl = document.getElementById('sortFilter');
@@ -436,7 +435,7 @@
 
         const adjustFontSize = (element, value, isMainBalance = false) => {
             const length = value.toString().length;
-            element.className = element.className.replace(/text-(xl|2xl|3xl|4xl|lg|sm|base)/g, '').trim(); // clear font sizes
+            element.className = element.className.replace(/text-(xl|2xl|3xl|4xl|lg|sm|base)/g, '').trim(); 
             
             if (isMainBalance) {
                 if (length > 17) element.classList.add('text-xl');
@@ -451,26 +450,57 @@
             if(isMainBalance) element.classList.add('tracking-tight');
         };
 
+        const setInitialMonth = () => {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            
+            // Tanggal 1 bulan ini
+            const firstDay = `${y}-${m}-01`;
+            
+            // Tanggal terakhir bulan ini
+            const lastDayObj = new Date(y, now.getMonth() + 1, 0);
+            const lastDay = `${y}-${m}-${String(lastDayObj.getDate()).padStart(2, '0')}`;
+            
+            startDateEl.value = firstDay;
+            endDateEl.value = lastDay;
+        };
+
         // --- CORE LOGIC ---
         const renderDashboard = () => {
-            const dateFilter = dateFilterEl.value;
+            const startDate = startDateEl.value;
+            const endDate = endDateEl.value;
             const typeFilter = typeFilterEl.value;
             const sortFilter = sortFilterEl.value;
             
-            // Toggle clear date button
-            if (dateFilter) clearDateBtn.classList.remove('hidden');
-            else clearDateBtn.classList.add('hidden');
+            if (startDate || endDate) {
+                clearDateBtn.classList.remove('hidden');
+            } else {
+                clearDateBtn.classList.add('hidden');
+            }
 
             let filteredData = appData.filter(item => {
                 let passDate = true;
                 let passType = true;
 
-                if (dateFilter) {
-                    const itemDate = new Date(item.date);
-                    if (!isNaN(itemDate)) {
-                        const itemStr = `${itemDate.getFullYear()}-${String(itemDate.getMonth() + 1).padStart(2, '0')}-${String(itemDate.getDate()).padStart(2, '0')}`;
-                        passDate = (itemStr === dateFilter);
-                    } else passDate = false;
+                const itemDate = new Date(item.date);
+                if (!isNaN(itemDate)) {
+                    // Hilangkan jam/menit untuk akurasi komparasi tanggal
+                    itemDate.setHours(0,0,0,0);
+                    
+                    if (startDate) {
+                        const startObj = new Date(startDate);
+                        startObj.setHours(0,0,0,0);
+                        if (itemDate < startObj) passDate = false;
+                    }
+                    
+                    if (endDate) {
+                        const endObj = new Date(endDate);
+                        endObj.setHours(0,0,0,0);
+                        if (itemDate > endObj) passDate = false;
+                    }
+                } else {
+                    passDate = false;
                 }
 
                 if (typeFilter !== 'all') passType = (item.type === typeFilter);
@@ -498,17 +528,17 @@
                     
                     if (item.type === 'Income') tIncome += amt;
                     else if (item.type === 'Expense') {
-                        tExpenseNet += amt;
-                        if (amt > 0) tExpenseDisplay += amt;
+                        tExpenseNet += amt; 
+                        if (amt > 0) tExpenseDisplay += amt; 
                     }
                     else if (item.type === 'Monthly') tMonthly += amt;
                     else if (item.type === 'Saving') tSaving += amt;
 
                     let typeBadge;
-                    if (item.type === 'Income') typeBadge = '<span class="bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400 px-2.5 py-1 rounded-lg text-[11px] font-bold">Income</span>';
-                    else if (item.type === 'Expense') typeBadge = '<span class="bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400 px-2.5 py-1 rounded-lg text-[11px] font-bold">Expense</span>';
-                    else if (item.type === 'Monthly') typeBadge = '<span class="bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400 px-2.5 py-1 rounded-lg text-[11px] font-bold">Monthly</span>';
-                    else typeBadge = '<span class="bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-400 px-2.5 py-1 rounded-lg text-[11px] font-bold">Saving</span>';
+                    if (item.type === 'Income') typeBadge = '<span class="text-emerald-600 dark:text-emerald-400 font-bold">Income</span>';
+                    else if (item.type === 'Expense') typeBadge = '<span class="text-rose-600 dark:text-rose-400 font-bold">Expense</span>';
+                    else if (item.type === 'Monthly') typeBadge = '<span class="text-amber-600 dark:text-amber-400 font-bold">Monthly</span>';
+                    else typeBadge = '<span class="text-cyan-600 dark:text-cyan-400 font-bold">Saving</span>';
 
                     let sign = (item.type === 'Income') ? '+' : '-';
                     let displaySign = sign;
@@ -522,7 +552,7 @@
                         <td class="py-4 px-4 align-middle whitespace-nowrap text-slate-500 dark:text-slate-400 text-[13px] font-medium">
                             ${formatDate(item.date)}
                         </td>
-                        <td class="py-4 px-4 align-middle">
+                        <td class="py-4 px-4 align-middle text-[13px]">
                             ${typeBadge}
                         </td>
                         <td class="py-4 px-4 align-middle">
@@ -565,7 +595,6 @@
             const sisaExpense = EXPENSE_LIMIT - tExpenseNet;
             const elExpenseLimit = document.getElementById('expenseLimit');
             elExpenseLimit.textContent = formatRupiah(sisaExpense);
-            // Sesuai permintaan: Text hitam di dark mode untuk sisa limit
             if(sisaExpense < 0) elExpenseLimit.className = "text-base font-bold text-rose-600 dark:text-rose-600";
             else elExpenseLimit.className = "text-base font-bold text-slate-800 dark:text-black";
 
@@ -573,7 +602,6 @@
             const sisaMonthly = MONTHLY_LIMIT - tMonthly;
             const elMonthlyLimit = document.getElementById('monthlyLimit');
             elMonthlyLimit.textContent = formatRupiah(sisaMonthly);
-            // Sesuai permintaan: Text hitam di dark mode untuk sisa limit
             if(sisaMonthly < 0) elMonthlyLimit.className = "text-base font-bold text-rose-600 dark:text-rose-600";
             else elMonthlyLimit.className = "text-base font-bold text-slate-800 dark:text-black";
         };
@@ -646,12 +674,14 @@
             }
         });
 
-        dateFilterEl.addEventListener('change', renderDashboard);
+        startDateEl.addEventListener('change', renderDashboard);
+        endDateEl.addEventListener('change', renderDashboard);
         typeFilterEl.addEventListener('change', renderDashboard);
         sortFilterEl.addEventListener('change', renderDashboard);
         
         clearDateBtn.addEventListener('click', () => {
-            dateFilterEl.value = '';
+            startDateEl.value = '';
+            endDateEl.value = '';
             renderDashboard();
         });
 
@@ -677,7 +707,7 @@
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
                 rowToDelete = null;
-            }, 300); // Wait for transition
+            }, 300);
         };
 
         const confirmDelete = async () => {
@@ -713,6 +743,11 @@
         // Inisialisasi Aplikasi
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('inputDate').valueAsDate = new Date();
+            
+            // Atur default rentang waktu ke "Bulan Berjalan"
+            setInitialMonth();
+            
+            // Tarik data setelah filter bulan ini diset
             fetchData();
         });
 
