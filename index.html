@@ -41,7 +41,7 @@
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
         .dark ::-webkit-scrollbar-thumb { background: #475569; }
         
-        /* Smooth animations */
+        /* Smooth animations & Glassmorphism */
         .glass-card {
             background: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(16px);
@@ -159,14 +159,15 @@
                     </div>
                     <div class="bg-slate-100 dark:bg-white p-3 rounded-[1.25rem] flex flex-col justify-center min-w-[140px]">
                         <span class="text-xs font-medium text-slate-500 dark:text-slate-500 mb-0.5">Sisa Limit Expense:</span>
+                        <!-- Limit value specifically set to black in dark mode to ensure readability against white bg -->
                         <span id="expenseLimit" class="text-base font-bold text-slate-800 dark:text-black">Rp 0</span>
                     </div>
                 </div>
             </div>
 
             <!-- Monthly Card -->
-            <div class="glass-card rounded-[2rem] p-5 shadow-sm lg:col-span-2">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="glass-card rounded-[2rem] p-5 shadow-sm lg:col-span-1">
+                <div class="flex flex-col gap-4">
                     <div>
                         <div class="flex items-center gap-3 mb-2">
                             <div class="w-10 h-10 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-500 flex items-center justify-center">
@@ -176,9 +177,24 @@
                         </div>
                         <p id="totalMonthly" class="text-2xl font-bold text-slate-800 dark:text-white transition-all duration-300">Rp 0</p>
                     </div>
-                    <div class="bg-slate-100 dark:bg-white p-3 rounded-[1.25rem] flex flex-col justify-center min-w-[140px]">
-                        <span class="text-xs font-medium text-slate-500 dark:text-slate-500 mb-0.5">Sisa Limit Monthly:</span>
-                        <span id="monthlyLimit" class="text-base font-bold text-slate-800 dark:text-black">Rp 0</span>
+                    <div class="bg-slate-100 dark:bg-white p-3 rounded-xl flex flex-col justify-center mt-auto">
+                        <span class="text-[10px] font-medium text-slate-500 dark:text-slate-500 mb-0.5">Sisa Limit:</span>
+                        <span id="monthlyLimit" class="text-sm font-bold text-slate-800 dark:text-black">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cold Money Card -->
+            <div class="glass-card rounded-[2rem] p-5 shadow-sm lg:col-span-1 group">
+                <div class="flex flex-col h-full gap-4">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-500 flex items-center justify-center transition-transform group-hover:scale-110">
+                                <i class="fa-solid fa-snowflake"></i>
+                            </div>
+                            <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Total Cold Money</h3>
+                        </div>
+                        <p id="totalColdMoney" class="text-2xl font-bold text-slate-800 dark:text-white transition-all duration-300">Rp 0</p>
                     </div>
                 </div>
             </div>
@@ -213,6 +229,7 @@
                                     <option value="Expense">Expense</option>
                                     <option value="Monthly">Monthly</option>
                                     <option value="Saving">Saving</option>
+                                    <option value="Cold Money">Cold Money</option>
                                 </select>
                                 <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none"></i>
                             </div>
@@ -259,7 +276,7 @@
                             <!-- Filter Group -->
                             <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto xl:justify-end">
                                 
-                                <!-- Filter Rentang Tanggal -->
+                                <!-- Filter Rentang Tanggal (Awal & Akhir) -->
                                 <div class="flex flex-1 sm:flex-none items-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-brand-500 transition-all">
                                     <input type="date" id="startDate" class="w-full sm:w-auto appearance-none bg-transparent text-slate-700 dark:text-white py-2 pl-3 pr-2 text-xs font-semibold cursor-pointer outline-none [color-scheme:light] dark:[color-scheme:dark]" title="Tanggal Awal">
                                     <span class="text-slate-300 dark:text-slate-500 text-xs font-bold px-1">-</span>
@@ -277,6 +294,7 @@
                                         <option value="Expense">Expense</option>
                                         <option value="Monthly">Monthly</option>
                                         <option value="Saving">Saving</option>
+                                        <option value="Cold Money">Cold Money</option>
                                     </select>
                                     <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none"></i>
                                 </div>
@@ -316,7 +334,7 @@
                                 <i class="fa-regular fa-folder-open text-3xl text-slate-400"></i>
                             </div>
                             <h3 class="text-base font-bold text-slate-800 dark:text-white mb-1">Belum ada data</h3>
-                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 max-w-xs mx-auto">Data transaksi tidak ditemukan berdasarkan filter bulan/tanggal saat ini.</p>
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 max-w-xs mx-auto">Data transaksi tidak ditemukan berdasarkan rentang waktu saat ini.</p>
                         </div>
                     </div>
                 </div>
@@ -368,11 +386,13 @@
         const inputType = document.getElementById('inputType');
         const inputAmount = document.getElementById('inputAmount');
         const minusHint = document.getElementById('minusHint');
+        
         const startDateEl = document.getElementById('startDate');
         const endDateEl = document.getElementById('endDate');
         const clearDateBtn = document.getElementById('clearDateBtn');
         const typeFilterEl = document.getElementById('typeFilter');
         const sortFilterEl = document.getElementById('sortFilter');
+        
         const darkModeBtn = document.getElementById('darkModeBtn');
         const htmlElement = document.documentElement;
 
@@ -508,7 +528,7 @@
                 return passDate && passType;
             });
 
-            let tIncome = 0, tExpenseNet = 0, tExpenseDisplay = 0, tMonthly = 0, tSaving = 0;
+            let tIncome = 0, tExpenseNet = 0, tExpenseDisplay = 0, tMonthly = 0, tSaving = 0, tColdMoney = 0;
             tableBody.innerHTML = '';
             
             if (filteredData.length === 0) {
@@ -533,12 +553,14 @@
                     }
                     else if (item.type === 'Monthly') tMonthly += amt;
                     else if (item.type === 'Saving') tSaving += amt;
+                    else if (item.type === 'Cold Money') tColdMoney += amt;
 
                     let typeBadge;
                     if (item.type === 'Income') typeBadge = '<span class="text-emerald-600 dark:text-emerald-400 font-bold">Income</span>';
                     else if (item.type === 'Expense') typeBadge = '<span class="text-rose-600 dark:text-rose-400 font-bold">Expense</span>';
                     else if (item.type === 'Monthly') typeBadge = '<span class="text-amber-600 dark:text-amber-400 font-bold">Monthly</span>';
-                    else typeBadge = '<span class="text-cyan-600 dark:text-cyan-400 font-bold">Saving</span>';
+                    else if (item.type === 'Saving') typeBadge = '<span class="text-cyan-600 dark:text-cyan-400 font-bold">Saving</span>';
+                    else typeBadge = '<span class="text-indigo-600 dark:text-indigo-400 font-bold">Cold Money</span>';
 
                     let sign = (item.type === 'Income') ? '+' : '-';
                     let displaySign = sign;
@@ -571,30 +593,34 @@
                 });
             }
 
-            const totalBalance = tIncome - tExpenseNet - tMonthly - tSaving; 
+            const totalBalance = tIncome - tExpenseNet - tMonthly - tSaving - tColdMoney; 
             
             const elBalance = document.getElementById('totalBalance');
             const elIncome = document.getElementById('totalIncome');
             const elExpense = document.getElementById('totalExpense');
             const elMonthly = document.getElementById('totalMonthly');
             const elSaving = document.getElementById('totalSaving');
+            const elColdMoney = document.getElementById('totalColdMoney');
 
             elBalance.textContent = formatRupiah(totalBalance);
             elIncome.textContent = formatRupiah(tIncome);
             elExpense.textContent = formatRupiah(tExpenseDisplay); 
             elMonthly.textContent = formatRupiah(tMonthly);
             elSaving.textContent = formatRupiah(tSaving);
+            elColdMoney.textContent = formatRupiah(tColdMoney);
 
             adjustFontSize(elBalance, formatRupiah(totalBalance), true);
             adjustFontSize(elIncome, formatRupiah(tIncome));
             adjustFontSize(elExpense, formatRupiah(tExpenseDisplay));
             adjustFontSize(elMonthly, formatRupiah(tMonthly));
             adjustFontSize(elSaving, formatRupiah(tSaving));
+            adjustFontSize(elColdMoney, formatRupiah(tColdMoney));
 
             // Sisa Limit Expense
             const sisaExpense = EXPENSE_LIMIT - tExpenseNet;
             const elExpenseLimit = document.getElementById('expenseLimit');
             elExpenseLimit.textContent = formatRupiah(sisaExpense);
+            // Memberikan style warna gelap (hitam) pada dark mode agar kontras dengan kotak putih di belakangnya
             if(sisaExpense < 0) elExpenseLimit.className = "text-base font-bold text-rose-600 dark:text-rose-600";
             else elExpenseLimit.className = "text-base font-bold text-slate-800 dark:text-black";
 
@@ -602,8 +628,8 @@
             const sisaMonthly = MONTHLY_LIMIT - tMonthly;
             const elMonthlyLimit = document.getElementById('monthlyLimit');
             elMonthlyLimit.textContent = formatRupiah(sisaMonthly);
-            if(sisaMonthly < 0) elMonthlyLimit.className = "text-base font-bold text-rose-600 dark:text-rose-600";
-            else elMonthlyLimit.className = "text-base font-bold text-slate-800 dark:text-black";
+            if(sisaMonthly < 0) elMonthlyLimit.className = "text-sm font-bold text-rose-600 dark:text-rose-600";
+            else elMonthlyLimit.className = "text-sm font-bold text-slate-800 dark:text-black";
         };
 
         const fetchData = async () => {
@@ -680,6 +706,7 @@
         sortFilterEl.addEventListener('change', renderDashboard);
         
         clearDateBtn.addEventListener('click', () => {
+            // Saat di clear, rentang tanggal dihilangkan agar semua riwayat sepanjang waktu tampil
             startDateEl.value = '';
             endDateEl.value = '';
             renderDashboard();
@@ -744,10 +771,10 @@
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('inputDate').valueAsDate = new Date();
             
-            // Atur default rentang waktu ke "Bulan Berjalan"
+            // Set filter otomatis ke bulan berjalan (tanggal 1 sampai akhir bulan ini)
             setInitialMonth();
             
-            // Tarik data setelah filter bulan ini diset
+            // Tarik data
             fetchData();
         });
 
